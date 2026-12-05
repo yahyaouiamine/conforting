@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اقتربتِ من البيت</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dusk:#1c2140; --dusk-2:#262c52; --lamp:#f4b95e; --glow:#ffe2b0;
+  --sage:#a9c3ae; --text:#f3eee6; --muted:#b9bdd6;
+  --serif:"Amiri","Traditional Arabic",serif;
+  --sans:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dusk);color:var(--text);font:400 1.1rem/1.9 var(--sans);
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:40rem;margin:0 auto;padding:0 1.4rem 4rem}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.4;margin:0}
+h2{font-size:1.8rem;margin-bottom:.6rem}
+p{margin:0 0 1rem}
+section{padding:3.2rem 0 0}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:6px}
+
+.hero{text-align:center;padding-top:2.5rem}
+.house{width:min(15rem,70%);height:auto;display:block;margin:0 auto 1.2rem}
+.win{fill:var(--lamp);cursor:pointer;transition:filter .6s}
+.win-glow{fill:var(--glow);opacity:0;transition:opacity .6s}
+.house.lit .win-glow{opacity:.35}
+.house.lit .win{filter:drop-shadow(0 0 14px var(--lamp))}
+.smoke{animation:drift 7s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:.15}}
+h1{font-size:clamp(2.1rem,8vw,3.2rem)}
+.sub{color:var(--muted);max-width:30rem;margin:.9rem auto 0}
+.count{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--glow);margin-top:1.2rem}
+.hint{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+
+.note{border-inline-start:3px solid var(--lamp);padding:.2rem 1.2rem .2rem 0}
+.note p{font-family:var(--serif);font-size:1.5rem;line-height:1.8;margin:0 0 1rem}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--lamp);color:#2a1f0c;border:0;border-radius:999px;padding:.6rem 1.5rem;font-weight:700;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--glow);border:1.5px solid var(--glow)}
+
+details{border-bottom:1px solid #ffffff22;padding:.9rem 0}
+summary{cursor:pointer;font-weight:700;font-size:1.15rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--lamp);font-size:1.5rem;line-height:1.2}
+details[open] summary::after{content:"–"}
+details p{margin:.8rem 0 0}
+
+.things{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:1rem 0 0}
+.things li{background:var(--dusk-2);border-radius:999px;padding:.35rem 1rem;font-size:1rem}
+.things li:nth-child(3n){background:#2f3a52;color:var(--sage)}
+
+/* funny notice from him */
+.notice{border:2px dashed var(--lamp);border-radius:14px;padding:1.4rem 1.3rem;margin-top:1rem;background:#ffffff08}
+.notice .stamp{display:inline-block;border:2px solid var(--lamp);color:var(--lamp);border-radius:6px;
+  padding:.05rem .7rem;font-weight:700;transform:rotate(-4deg);margin-bottom:.8rem}
+.joke{font-family:var(--serif);font-size:1.4rem;line-height:1.8;min-height:5.5rem;margin:.4rem 0 1rem}
+.meter{margin-top:1.8rem}
+.meter label{display:block;font-weight:700;margin-bottom:.5rem}
+.meter input{width:100%;accent-color:var(--lamp)}
+.meter output{display:block;margin-top:.4rem;color:var(--glow);min-height:1.9em}
+
+.breathe{text-align:center}
+.orb{width:9rem;height:9rem;border-radius:50%;margin:1.6rem auto;display:grid;place-items:center;
+  background:radial-gradient(circle,var(--glow),var(--lamp));color:#2a1f0c;font-weight:700;
+  transform:scale(.7);transition:transform 4s ease-in-out}
+.orb.in{transform:scale(1.15)}
+
+footer{padding-top:3.5rem;text-align:center;font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--glow)}
+footer small{display:block;font-family:var(--sans);font-weight:400;font-size:.95rem;color:var(--muted);margin-top:.6rem}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <svg class="house" id="house" viewBox="0 0 200 190" role="img" aria-label="بيت صغير بنافذة مضيئة دافئة">
+    <g class="smoke" fill="#ffffff" opacity=".4"><circle cx="138" cy="22" r="6"/><circle cx="146" cy="10" r="4"/></g>
+    <rect x="128" y="32" width="14" height="36" fill="#39406a"/>
+    <polygon points="20,92 100,28 180,92" fill="#39406a"/>
+    <rect x="34" y="90" width="132" height="86" fill="#2b3159"/>
+    <rect x="86" y="128" width="28" height="48" rx="3" fill="#1c2140"/>
+    <circle class="win-glow" cx="68" cy="116" r="44"/>
+    <rect class="win" id="win" x="50" y="102" width="36" height="30" rx="3" tabindex="0" role="button" aria-label="أضيئي النافذة"/>
+    <path d="M68 102v30M50 117h36" stroke="#1c2140" stroke-width="3"/>
+    <rect class="win" x="124" y="102" width="28" height="30" rx="3" style="pointer-events:none"/>
+    <rect x="0" y="176" width="200" height="4" fill="#39406a"/>
+  </svg>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="count" id="count"></div>
+  <div class="hint">المسي النافذة.</div>
+</header>
+
+<section aria-labelledby="h-note">
+  <h2 id="h-note">رسالة اليوم</h2>
+  <div class="note">
+    <p id="noteText"></p>
+    <button class="btn ghost" id="another">رسالة أخرى</button>
+  </div>
+</section>
+
+<section aria-labelledby="h-open">
+  <h2 id="h-open">افتحي هذا عندما…</h2>
+  <div id="openWhen"></div>
+</section>
+
+<section aria-labelledby="h-funny">
+  <h2 id="h-funny">من حبيبك: إشعار رسمي جدًّا</h2>
+  <div class="notice">
+    <span class="stamp">عاجل</span>
+    <p>صادر عن «إدارة الشوق» في الشخص المذكور أدناه. يُرجى الضغط على الزر عند الشعور بالحنين.</p>
+    <div class="joke" id="joke" aria-live="polite">اضغطي الزر وسترين.</div>
+    <button class="btn" id="jokeBtn">اشتقتُ لك… اضغطي</button>
+
+    <div class="meter">
+      <label for="miss">كم أشتاق إليك؟ حرّكي الشريط:</label>
+      <input type="range" id="miss" min="0" max="100" value="50">
+      <output for="miss" id="missOut"></output>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-home">
+  <h2 id="h-home">في انتظارك في البيت</h2>
+  <p>أشياء صغيرة ما زالت في مكانها تمامًا كما تركتِها.</p>
+  <ul class="things" id="things"></ul>
+</section>
+
+<section class="breathe" aria-labelledby="h-breathe">
+  <h2 id="h-breathe">خذي نفسًا بطيئًا</h2>
+  <p>شهيق مع اتساع الدائرة، وزفير مع انكماشها.</p>
+  <div class="orb" id="orb" aria-live="polite">جاهزة</div>
+  <button class="btn" id="breatheBtn">ابدئي</button>
+</section>
+
+<footer>
+  <span id="sign"></span>
+  <small>صُنع لكِ وحدكِ.</small>
+</footer>
+
+</main>
+
+<script>
+/* ===== عدّلي/عدّل هنا ===== */
+const CONFIG = {
+  herName: "حبيبتي",            // اسمها أو لقبها
+  hisName: "حبيبك",             // توقيعك
+  returnDate: "2026-12-12",     // تاريخ رجوعها: سنة-شهر-يوم
+  notes: [
+    "الاشتياق للبيت دليل على أن لكِ مكانًا يستحق أن تشتاقي إليه. احملي هذا الدفء معك.",
+    "أنتِ تفعلين شيئًا صعبًا وبعيدًا عن كل من تحبين، وأنا فخور بكِ جدًّا.",
+    "كل يوم تُنهينه يقرّبك خطوة من الباب الذي سيُفتح، ومن أصواتٍ تنادي اسمك.",
+    "لا يجب أن تكوني قوية في كل دقيقة. الراحة حقّ لكِ.",
+    "البيت لن يذهب إلى أي مكان. هو ينتظرك، وأنا أيضًا.",
+    "كوني لطيفة مع نفسك اليوم. أنتِ تحملين الكثير ومع ذلك تواصلين.",
+    "بعد أسبوع ستحكين هذه الأيام على مائدة العائلة وكأنها حكاية قديمة."
+  ],
+  openWhen: [
+    ["تشتاقين لعائلتك",
+     "اتصلي بهم ولو خمس دقائق، واحكي لهم شيئًا صغيرًا من يومك. هم يشتاقون إليك بقدر ما تشتاقين، وصوتك أجمل هدية لهم."],
+    ["تشعرين بالتعب والبُعد",
+     "اشربي ماءً، وكلي شيئًا دافئًا، واجلسي دقيقة. التعب يرفع صوت الحنين، وبعد الراحة يهدأ."],
+    ["لا يأتيك النوم",
+     "ضعي الهاتف جانبًا وتخيّلي الطريق من باب البيت إلى غرفتك خطوة خطوة. ستمشينه قريبًا على الحقيقة."],
+    ["تشعرين بالوحدة",
+     "لستِ وحدك. عائلتك تفكر فيك وأنا أيضًا. أرسلي لي رسالة وسأردّ عليك فورًا."],
+    ["تشكّين في نفسك",
+     "اخترتِ أن تذهبي بعيدًا من أجل شيء تؤمنين به، وهذه شجاعة لا يملكها الجميع. أكملي، وأنا أؤمن بكِ."]
+  ],
+  jokes: [
+    "حسب آخر الإحصائيات، أنا أفكّر فيك أكثر مما يفكّر الطلبة في موعد تسليم المشروع.",
+    "لو كان الشوق مادة جامعية، لأخذتُ فيها 20 من 20 وتهنئة اللجنة.",
+    "أنا لا أشتاق بدوام جزئي. أنا أشتاق بدوام كامل، بدون عطلة وبدون استراحة غداء.",
+    "قررتُ أن أصبح طبّاخًا لأجلك. تحذير: النتيجة غير مضمونة، والشجاعة مطلوبة عند الأكل.",
+    "تنبيه: بعد رجوعك لن أسمح لك بالذهاب دون عناق. هذا ليس طلبًا، هذا قانون.",
+    "أخبار عاجلة: الهاتف بدأ يشكو من كثرة ما أنظر إليه منتظرًا رسالتك.",
+    "الدار تنتظرك، وأنا أنتظرك أيضًا. وإن سألوك من انتظرك أكثر، قولي: الدار… لكن بفارق بسيط جدًّا."
+  ],
+  missReplies: [
+    "هل هذا كل ما عندك؟ 😏",
+    "قلتُ لك، لا يمكن. الشريط معطّل بسبب كثرة الشوق.",
+    "حاولي مرة أخرى. النتيجة ستبقى كما هي.",
+    "تقرير نهائي: الشوق خرج عن نطاق القياس 📈"
+  ],
+  homeThings: [
+    "أكل أمك", "سريرك", "الشارع الذي تحفظينه", "ضجيج العشاء العائلي",
+    "فنجانك المفضل", "قهوة الصباح", "الأصوات المألوفة", "غرفتك كما تركتِها"
+  ]
+};
+/* ============================ */
+
+const $ = id => document.getElementById(id);
+const target = new Date(CONFIG.returnDate + "T00:00:00");
+const today = new Date(); today.setHours(0,0,0,0);
+const days = Math.round((target - today) / 86400000);
+
+function daysText(n){
+  if (n === 1) return "يوم واحد";
+  if (n === 2) return "يومان";
+  if (n >= 3 && n <= 10) return n + " أيام";
+  return n + " يومًا";
+}
+
+$("title").textContent = days <= 0 ? "الحمد لله على السلامة" : "اقتربتِ من البيت يا " + CONFIG.herName;
+$("sub").textContent = days <= 0
+  ? "وصلتِ أخيرًا، والجميع كان ينتظرك."
+  : "أعرف أنك تشتاقين للجميع. هذه الصفحة الصغيرة نورٌ تُرك مضاءً لكِ حتى تعودي.";
+$("count").textContent = days <= 0 ? "اليوم هو اليوم 🏡"
+  : days === 1 ? "ليلة واحدة فقط ثم تصلين"
+  : "باقٍ " + daysText(days) + " على رجوعك";
+
+const house = $("house"), win = $("win");
+const light = () => house.classList.toggle("lit");
+win.addEventListener("click", light);
+win.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); light(); } });
+setTimeout(() => house.classList.add("lit"), 900);
+
+let ni = Math.floor(today.getTime() / 86400000) % CONFIG.notes.length;
+const showNote = () => { $("noteText").textContent = "«" + CONFIG.notes[ni] + "»"; };
+$("another").addEventListener("click", () => { ni = (ni + 1) % CONFIG.notes.length; showNote(); });
+showNote();
+
+$("openWhen").innerHTML = CONFIG.openWhen.map(([t, m]) =>
+  `<details><summary>${t}</summary><p>${m}</p></details>`).join("");
+
+$("things").innerHTML = CONFIG.homeThings.map(t => `<li>${t}</li>`).join("");
+
+/* funny section */
+let ji = -1;
+$("jokeBtn").addEventListener("click", () => {
+  let next;
+  do { next = Math.floor(Math.random() * CONFIG.jokes.length); } while (next === ji && CONFIG.jokes.length > 1);
+  ji = next;
+  $("joke").textContent = CONFIG.jokes[ji];
+});
+
+const miss = $("miss"), missOut = $("missOut");
+let ri = 0;
+function snap(){
+  miss.value = 100;
+  missOut.textContent = "100% وما زال الشريط يضيق بي 💛";
+}
+miss.addEventListener("input", () => {
+  missOut.textContent = miss.value + "%… " + CONFIG.missReplies[ri % CONFIG.missReplies.length];
+});
+["change","pointerup","keyup"].forEach(ev => miss.addEventListener(ev, () => {
+  ri++;
+  setTimeout(snap, 700);
+}));
+
+/* breathing */
+let timer = null, inhale = false;
+const orb = $("orb"), btn = $("breatheBtn");
+function cycle(){
+  inhale = !inhale;
+  orb.classList.toggle("in", inhale);
+  orb.textContent = inhale ? "شهيق" : "زفير";
+}
+btn.addEventListener("click", () => {
+  if (timer) {
+    clearInterval(timer); timer = null; inhale = false;
+    orb.classList.remove("in"); orb.textContent = "جاهزة"; btn.textContent = "ابدئي";
+  } else {
+    cycle(); timer = setInterval(cycle, 4000); btn.textContent = "توقّفي";
+  }
+});
+
+$("sign").textContent = "بكل حبي، " + CONFIG.hisName;
+</script>
+</body>
+</html>
